@@ -1,4 +1,3 @@
--- Tabela de tarefas: cada linha pertence a um usuário do Supabase Auth
 create table if not exists public.tarefas (
   id         bigint generated always as identity primary key,
   user_id    uuid not null default auth.uid() references auth.users (id) on delete cascade,
@@ -7,10 +6,9 @@ create table if not exists public.tarefas (
   criada_em  timestamptz not null default now()
 );
 
--- Libera a tabela para usuários logados (a API REST do Supabase usa o papel "authenticated")
 grant select, insert, update, delete on public.tarefas to authenticated;
 
--- Row Level Security: o próprio banco garante que cada usuário só mexe nas suas tarefas
+-- RLS: cada usuario so acessa as proprias tarefas
 alter table public.tarefas enable row level security;
 
 create policy "ver as proprias tarefas" on public.tarefas

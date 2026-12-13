@@ -1,7 +1,3 @@
-"""
-Tarefas com Supabase (BaaS)
-Front em Flask; autenticação, banco e regras de acesso ficam no Supabase.
-"""
 import os
 
 from dotenv import load_dotenv
@@ -11,19 +7,18 @@ from supabase import Client, ClientOptions, create_client
 load_dotenv()
 
 SUPABASE_URL = os.getenv("SUPABASE_URL")
-SUPABASE_KEY = os.getenv("SUPABASE_KEY")  # anon key (pública)
+SUPABASE_KEY = os.getenv("SUPABASE_KEY")
 
 app = Flask(__name__)
 app.secret_key = os.getenv("FLASK_SECRET", "troque-esta-chave")
 
 
 def supabase_publico() -> Client:
-    """Cliente sem usuário: usado só para login e cadastro."""
     return create_client(SUPABASE_URL, SUPABASE_KEY)
 
 
 def supabase_do_usuario() -> Client:
-    """Cliente que fala com o banco em nome do usuário logado (o RLS usa esse token)."""
+    # usa o token do usuario logado, assim o RLS sabe quem e
     token = session["token"]
     return create_client(
         SUPABASE_URL,
@@ -33,7 +28,6 @@ def supabase_do_usuario() -> Client:
 
 
 def tratar_erro(e: Exception):
-    """Token vencido -> volta pro login; outros erros -> mostra na tela."""
     if "JWT" in str(e) or "401" in str(e):
         session.clear()
         flash("Sessão expirada, entre novamente.")
@@ -42,7 +36,7 @@ def tratar_erro(e: Exception):
     return redirect(url_for("listar"))
 
 
-# ---------------- Autenticação (Supabase Auth) ----------------
+# login e cadastro
 
 @app.route("/", methods=["GET", "POST"])
 def login():
@@ -66,7 +60,7 @@ def login():
         flash(f"Não foi possível {acao}: {e}")
         return redirect(url_for("login"))
 
-    if resp.session is None:  # quando a confirmação por e-mail está ligada
+    if resp.session is None:  # confirmacao de email ligada
         flash("Cadastro feito! Confirme o e-mail e depois entre.")
         return redirect(url_for("login"))
 
@@ -81,7 +75,7 @@ def sair():
     return redirect(url_for("login"))
 
 
-# ---------------- CRUD de tarefas (Supabase Database) ----------------
+# tarefas
 
 @app.before_request
 def exigir_login():
