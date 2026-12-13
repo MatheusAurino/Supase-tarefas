@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tarefas · Supabase</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6f5; color: #1c1c1c; }
+    .card { max-width: 520px; margin: 48px auto; background: #fff; border-radius: 12px; padding: 28px; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+    h1 { margin: 0 0 4px; font-size: 1.5rem; }
+    .sub { color: #666; margin: 0 0 20px; font-size: .9rem; }
+    .sub b { color: #3ecf8e; }
+    input[type=email], input[type=password], input[type=text] { width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; }
+    button { padding: 10px 14px; border: 0; border-radius: 8px; font-size: .95rem; cursor: pointer; background: #3ecf8e; color: #fff; font-weight: 600; }
+    button.sec { background: #e8ecea; color: #1c1c1c; }
+    button.del { background: none; color: #c0392b; padding: 4px 8px; font-weight: 400; }
+    .linha { display: flex; gap: 8px; margin-bottom: 10px; }
+    .flash { background: #fff4e5; border: 1px solid #f5c26b; padding: 8px 12px; border-radius: 8px; margin-bottom: 14px; font-size: .9rem; }
+    ul { list-style: none; padding: 0; margin: 16px 0 0; }
+    li { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-top: 1px solid #eee; }
+    li form { margin: 0; }
+    .titulo { flex: 1; }
+    .feita { text-decoration: line-through; color: #999; }
+    .check { background: none; border: 2px solid #3ecf8e; width: 22px; height: 22px; padding: 0; border-radius: 50%; color: #3ecf8e; line-height: 1; }
+    .topo { display: flex; justify-content: space-between; align-items: baseline; }
+    a { color: #666; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    {% for msg in get_flashed_messages() %}<div class="flash">{{ msg }}</div>{% endfor %}
+    {% block conteudo %}{% endblock %}
+  </div>
+</body>
+</html>

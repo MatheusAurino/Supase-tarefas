@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block conteudo %}
+  <div class="topo">
+    <h1>Minhas tarefas</h1>
+    <a href="{{ url_for('sair') }}">Sair</a>
+  </div>
+  <p class="sub">Logado como {{ session.email }}</p>
+
+  <form method="post" action="{{ url_for('criar') }}" class="linha">
+    <input type="text" name="titulo" placeholder="Nova tarefa..." maxlength="120" required autofocus>
+    <button>Adicionar</button>
+  </form>
+
+  <ul>
+    {% for t in tarefas %}
+      <li>
+        <form method="post" action="{{ url_for('alternar', id=t.id) }}">
+          <input type="hidden" name="concluida" value="{{ 'true' if t.concluida else 'false' }}">
+          <button class="check" title="Marcar/desmarcar">{{ '✓' if t.concluida else '' }}</button>
+        </form>
+        <span class="titulo {{ 'feita' if t.concluida }}">{{ t.titulo }}</span>
+        <form method="post" action="{{ url_for('excluir', id=t.id) }}">
+          <button class="del" title="Excluir">excluir</button>
+        </form>
+      </li>
+    {% else %}
+      <li><span class="sub">Nenhuma tarefa ainda.</span></li>
+    {% endfor %}
+  </ul>
+{% endblock %}
